@@ -36,6 +36,9 @@ bin/
 /nbdist/
 /.nb-gradle/
 
+### Tomcat ###
+/tomcat.8081
+
 ### VS Code ###
 .vscode/
 
