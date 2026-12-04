@@ -22,7 +22,7 @@ public class Main {
         PessoaDAO pessoaDAO = new PessoaDAO();
 
         Tomcat.addServlet(context, nomeServlet, new PessoaServlet(pessoaDAO));
-        context.addServletMappingDecoded("/pessoa", nomeServlet);
+        context.addServletMappingDecoded("/pessoas", nomeServlet);
 
         System.out.println("Servidor rodando em: http://localhost:8081/");
         tomcat.start();

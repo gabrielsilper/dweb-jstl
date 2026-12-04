@@ -22,20 +22,17 @@ public class PessoaServlet extends HttpServlet {
             HttpServletRequest req,
             HttpServletResponse resp
     ) throws ServletException, IOException {
+        String acao = req.getParameter("acao");
+        if (acao == null) {
+            acao = "listar";
+        }
         try {
-            String id = req.getParameter("id");
-
-            req.setAttribute("tituloPagina", "Perfil da Pessoa");
-
-            if (id != null && !id.isBlank()) {
-                int idInteger = Integer.parseInt(id);
-                Pessoa pessoa = pessoaDAO.buscarPorId(idInteger);
-                req.setAttribute("pessoaDestaque", pessoa);
+            if (acao.equals("listar")) {
+                req.setAttribute("listaPessoas", pessoaDAO.listar());
+                req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
             }
-
-            req.getRequestDispatcher("detalhe.jsp").forward(req, resp);
         } catch (SQLException e) {
-            throw new ServletException("Erro ao acessar o banco de dados", e);
+            throw new ServletException("Erro ao listar pessoas", e);
         }
     }
 }

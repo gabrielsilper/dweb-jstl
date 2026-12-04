@@ -10,6 +10,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PessoaDAO {
     public Pessoa buscarPorId(int id) throws SQLException {
@@ -38,6 +40,32 @@ public class PessoaDAO {
             }
         }
         return null;
+    }
+
+    public List<Pessoa> listar() throws SQLException {
+        List<Pessoa> lista = new ArrayList<>();
+        String sql = """
+                SELECT p.id, p.nome, p.telefone, p.email,
+                c.id AS cidade_id, c.nome AS cidade_nome,
+                e.id AS estado_id, e.nome AS estado_nome, e.sigla AS
+                estado_sigla,
+                pa.id AS pais_id, pa.nome AS pais_nome, pa.sigla AS
+                pais_sigla
+                FROM pessoa p
+                LEFT JOIN cidade c ON p.cidade_id = c.id
+                LEFT JOIN estado e ON c.estado_id = e.id
+                LEFT JOIN pais pa ON e.pais_id = pa.id
+                ORDER BY p.id
+                """;
+        try (Connection conn = Conexao.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql);
+                ResultSet rs = stmt.executeQuery()
+        ) {
+            while (rs.next()) {
+                lista.add(mapearPessoa(rs));
+            }
+        }
+        return lista;
     }
 
     protected Pessoa mapearPessoa(ResultSet rs) throws SQLException {
