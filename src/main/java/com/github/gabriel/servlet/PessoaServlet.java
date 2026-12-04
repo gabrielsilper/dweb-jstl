@@ -40,6 +40,15 @@ public class PessoaServlet extends HttpServlet {
                     req.setAttribute("listaCidades", cidadeDAO.listar());
                     req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
                 }
+                case "remover" -> {
+                    String idParam = req.getParameter("id");
+                    if (idParam != null && !idParam.isEmpty()) {
+                        int id = Integer.parseInt(idParam);
+                        pessoaDAO.remover(id);
+                    }
+
+                    resp.sendRedirect("pessoas");
+                }
                 case null, default -> {
                     req.setAttribute("listaPessoas", pessoaDAO.listar());
                     req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
@@ -64,6 +73,12 @@ public class PessoaServlet extends HttpServlet {
             String telefone = req.getParameter("telefone");
             String email = req.getParameter("email");
             String cidadeIdParam = req.getParameter("cidadeId");
+
+            if (nome == null || nome.isBlank()){
+                req.setAttribute("erro", "O nome é obrigatório!");
+                req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
+                return;
+            }
 
             Pessoa pessoa = new Pessoa();
             pessoa.setNome(nome);

@@ -60,9 +60,19 @@
                     <td><c:out value="${not empty p.cidade.estado ? p.cidade.estado.sigla : '-'}"/></td>
                     <td><c:out value="${not empty p.cidade.estado.pais ? p.cidade.estado.pais.nome : '-'}"/></td>
                     <td>
-                        <a href="pessoas?acao=editar&id=${p.id}">Editar</a> |
-                        <a href="pessoas?acao=remover&id=${p.id}"
-                           onclick="return confirm('Deseja realmente excluir esta pessoa?');">
+                        <!-- Constrói a URL de edição -->
+                        <c:url var="urlEditar" value="pessoas">
+                            <c:param name="acao" value="editar" />
+                            <c:param name="id" value="${p.id}" />
+                        </c:url>
+                        <!-- Constrói a URL de remoção -->
+                        <c:url var="urlRemover" value="pessoas">
+                            <c:param name="acao" value="remover" />
+                            <c:param name="id" value="${p.id}" />
+                        </c:url>
+
+                        <a href="${urlEditar}">Editar</a> |
+                        <a href="${urlRemover}" onclick="return confirm('Deseja realmente excluir ${p.nome}?');">
                             Remover
                         </a>
                     </td>
@@ -74,6 +84,11 @@
     </c:otherwise>
 </c:choose>
 <br>
-<a href="pessoas?acao=cadastrar">Cadastrar Nova Pessoa</a>
+
+<c:url var="urlCadastrar" value="pessoas">
+    <c:param name="acao" value="cadastrar" />
+</c:url>
+<a href="${urlCadastrar}">Cadastrar Nova Pessoa</a>
+
 </body>
 </html>

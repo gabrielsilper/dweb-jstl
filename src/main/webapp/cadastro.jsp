@@ -9,6 +9,13 @@
 </head>
 <body>
 <h2>${not empty pessoa ? 'Editar Pessoa' : 'Cadastro de Pessoas'}</h2>
+
+<c:if test="${not empty erro}">
+    <p>
+        ${erro}
+    </p>
+</c:if>
+
 <form method="POST" action="pessoas" accept-charset="UTF-8">
     <!-- Campo oculto: vazio no cadastro; preenchido com o ID do banco na edição -->
     <input type="hidden" name="id" value="${pessoa.id}">
@@ -39,7 +46,8 @@
         ${not empty pessoa ? 'Atualizar' : 'Cadastrar'}
     </button>
 
-    <a href="pessoas?acao=listar">Cancelar</a>
+    <c:url var="urlCancelar" value="pessoas"/>
+    <a href="${urlCancelar}">Cancelar</a>
 </form>
 </body>
 </html>
