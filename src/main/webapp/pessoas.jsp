@@ -60,8 +60,8 @@
                     <td><c:out value="${not empty p.cidade.estado ? p.cidade.estado.sigla : '-'}"/></td>
                     <td><c:out value="${not empty p.cidade.estado.pais ? p.cidade.estado.pais.nome : '-'}"/></td>
                     <td>
-                        <a href="pessoa?acao=editar&id=${p.id}">Editar</a> |
-                        <a href="pessoa?acao=remover&id=${p.id}"
+                        <a href="pessoas?acao=editar&id=${p.id}">Editar</a> |
+                        <a href="pessoas?acao=remover&id=${p.id}"
                            onclick="return confirm('Deseja realmente excluir esta pessoa?');">
                             Remover
                         </a>
@@ -74,6 +74,6 @@
     </c:otherwise>
 </c:choose>
 <br>
-<a href="pessoa?acao=cadastrar">Cadastrar Nova Pessoa</a>
+<a href="pessoas?acao=cadastrar">Cadastrar Nova Pessoa</a>
 </body>
 </html>

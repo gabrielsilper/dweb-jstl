@@ -6,10 +6,7 @@ import com.github.gabriel.model.Estado;
 import com.github.gabriel.model.Pais;
 import com.github.gabriel.model.Pessoa;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +26,8 @@ public class PessoaDAO {
                 WHERE p.id = ?
                 """;
 
-        try (Connection conn = Conexao.getConnection();
+        try (
+                Connection conn = Conexao.getConnection();
                 PreparedStatement stmt = conn.prepareStatement(sql)
         ) {
             stmt.setInt(1, id);
@@ -66,6 +64,44 @@ public class PessoaDAO {
             }
         }
         return lista;
+    }
+
+    public void inserir(Pessoa p) throws SQLException {
+        String sql = "INSERT INTO pessoa (nome, telefone, email, cidade_id) VALUES (?, ?, ?, ?)";
+
+        try (
+                Connection conn = Conexao.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)
+        ) {
+            stmt.setString(1, p.getNome());
+            stmt.setString(2, p.getTelefone());
+            stmt.setString(3, p.getEmail());
+            if (p.getCidade() != null && p.getCidade().getId() > 0) {
+                stmt.setInt(4, p.getCidade().getId());
+            } else {
+                stmt.setNull(4, Types.INTEGER);
+            }
+            stmt.executeUpdate();
+        }
+    }
+
+    public void atualizar(Pessoa p) throws SQLException {
+        String sql = "UPDATE pessoa SET nome = ?, telefone = ?, email = ?, cidade_id = ? WHERE id = ?";
+        try (
+                Connection conn = Conexao.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)
+        ) {
+            stmt.setString(1, p.getNome());
+            stmt.setString(2, p.getTelefone());
+            stmt.setString(3, p.getEmail());
+            if (p.getCidade() != null && p.getCidade().getId() > 0) {
+                stmt.setInt(4, p.getCidade().getId());
+            } else {
+                stmt.setNull(4, Types.INTEGER);
+            }
+            stmt.setInt(5, p.getId());
+            stmt.executeUpdate();
+        }
     }
 
     protected Pessoa mapearPessoa(ResultSet rs) throws SQLException {

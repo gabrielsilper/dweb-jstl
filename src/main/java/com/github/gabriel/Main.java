@@ -1,5 +1,6 @@
 package com.github.gabriel;
 
+import com.github.gabriel.dao.CidadeDAO;
 import com.github.gabriel.dao.PessoaDAO;
 import com.github.gabriel.servlet.PessoaServlet;
 import org.apache.catalina.Context;
@@ -20,8 +21,11 @@ public class Main {
         String nomeServlet = "PessoaServlet";
 
         PessoaDAO pessoaDAO = new PessoaDAO();
+        CidadeDAO cidadeDAO = new CidadeDAO();
 
-        Tomcat.addServlet(context, nomeServlet, new PessoaServlet(pessoaDAO));
+        PessoaServlet pessoaServlet = new PessoaServlet(pessoaDAO, cidadeDAO);
+
+        Tomcat.addServlet(context, nomeServlet, pessoaServlet);
         context.addServletMappingDecoded("/pessoas", nomeServlet);
 
         System.out.println("Servidor rodando em: http://localhost:8081/");
