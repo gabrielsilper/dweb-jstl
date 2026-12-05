@@ -11,9 +11,7 @@
 <h2>${not empty pessoa ? 'Editar Pessoa' : 'Cadastro de Pessoas'}</h2>
 
 <c:if test="${not empty erro}">
-    <p>
-        ${erro}
-    </p>
+    <p>${erro}</p>
 </c:if>
 
 <form method="POST" action="pessoas" accept-charset="UTF-8">

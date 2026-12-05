@@ -9,15 +9,14 @@
 <body>
 <h2>Gerenciamento de Pessoas com JSTL, Servlet e MySQL</h2>
 
-<p>
-    ${"<b>Teste</b>"}
-</p>
-<p>
-    <c:out value="<b>Teste</b>"/>
-</p>
-
 <!-- Verifica se a lista está vazia antes de desenhar a tabela -->
 <c:choose>
+    <c:when test="${empty listaPessoas && not empty erro}">
+        <p>${erro}</p>
+        <p>Recarreggue a página.</p>
+        <c:url var="urlRecarregar" value="pessoas"/>
+        <a href="${urlRecarregar}">Recarregar</a> |
+    </c:when>
     <c:when test="${empty listaPessoas}">
         <p>Nenhuma pessoa cadastrada até o momento.</p>
     </c:when>
@@ -62,13 +61,13 @@
                     <td>
                         <!-- Constrói a URL de edição -->
                         <c:url var="urlEditar" value="pessoas">
-                            <c:param name="acao" value="editar" />
-                            <c:param name="id" value="${p.id}" />
+                            <c:param name="acao" value="editar"/>
+                            <c:param name="id" value="${p.id}"/>
                         </c:url>
                         <!-- Constrói a URL de remoção -->
                         <c:url var="urlRemover" value="pessoas">
-                            <c:param name="acao" value="remover" />
-                            <c:param name="id" value="${p.id}" />
+                            <c:param name="acao" value="remover"/>
+                            <c:param name="id" value="${p.id}"/>
                         </c:url>
 
                         <a href="${urlEditar}">Editar</a> |
@@ -86,7 +85,7 @@
 <br>
 
 <c:url var="urlCadastrar" value="pessoas">
-    <c:param name="acao" value="cadastrar" />
+    <c:param name="acao" value="cadastrar"/>
 </c:url>
 <a href="${urlCadastrar}">Cadastrar Nova Pessoa</a>
 

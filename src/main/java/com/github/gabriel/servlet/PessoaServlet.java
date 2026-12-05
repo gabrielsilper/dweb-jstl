@@ -55,7 +55,14 @@ public class PessoaServlet extends HttpServlet {
                 }
             }
         } catch (SQLException e) {
-            throw new ServletException("Erro ao listar pessoas", e);
+            req.setAttribute("erro", "Erro ao listar pessoas");
+            req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
+        } catch (NumberFormatException e) {
+            req.setAttribute("erro", "ID informado não é um número inteiro");
+            req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
+        } catch (Exception e) {
+            req.setAttribute("erro", "Erro inesperado!");
+            req.getRequestDispatcher("pessoas.jsp").forward(req, resp);
         }
     }
 
@@ -74,7 +81,7 @@ public class PessoaServlet extends HttpServlet {
             String email = req.getParameter("email");
             String cidadeIdParam = req.getParameter("cidadeId");
 
-            if (nome == null || nome.isBlank()){
+            if (nome == null || nome.isBlank()) {
                 req.setAttribute("erro", "O nome é obrigatório!");
                 req.getRequestDispatcher("cadastro.jsp").forward(req, resp);
                 return;
